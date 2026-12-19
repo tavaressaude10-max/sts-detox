@@ -1,4 +1,4 @@
-// Mantém os atalhos antigos do manual simples.
+// Mantém os atalhos antigos do manual do modelo de 1 atendimento.
 function abrirAssuntoAnterior() {
   const temas = ['temas', 'aparelho', 'preparacao', 'tempos', 'cuidados', 'desgaste', 'duvidas'];
   if (temas.includes(location.hash.slice(1))) location.replace('manual-simples.html' + location.hash);

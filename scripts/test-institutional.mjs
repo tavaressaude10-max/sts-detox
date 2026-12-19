@@ -17,8 +17,8 @@ for(let i=1;i<=9;i++)assert.ok(statSync(`public/assets/video-${i}.mp4`).size>0);
 for(const n of [12,10,11,9,13,16,14,15])assert.ok(statSync(`public/assets/historia/Image${n}.jpg`).size>0);
 const files=walk('build');
 const manuals = new Map([
- ['guia-do-cliente/assets/manual-modelo-duplo.pdf', 'a579486701d3798bf00de4036e85221987c728f5f07b255e2a7e0aa497efbd9c'],
- ['guia-do-cliente/assets/manual-modelo-simples.pdf', 'c3bd5a466d29b7073d7812e534b97b159a8acda0a126e1473bf04218bed4f65d'],
+ ['guia-do-cliente/assets/manual-modelo-duplo.pdf', '4e596fae84ea2e38e21e75aa774d282c30a40673820b030e9286032fd726ce6f'],
+ ['guia-do-cliente/assets/manual-modelo-simples.pdf', '34380173e322c99347103bd0cf2875e0248197146a0ef29dfb475d7cb1e8f029'],
 ]);
 assert.equal((read('src/routes/index.tsx').match(/href="\/guia-do-cliente\/"/g) || []).length, 1);
 const guide=read('build/guia-do-cliente/index.html');
