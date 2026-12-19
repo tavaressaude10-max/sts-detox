@@ -18,7 +18,6 @@ const connectorPhotoX: Record<string, number> = {
   "XLR fêmea — 3 furos": 419,
   "P10 macho": 782,
   "Mike fêmea — 2 furos": 1145,
-  "Conector Nº 2 — P10 macho": 782,
 };
 
 function OpcaoEletrodo({
@@ -146,21 +145,25 @@ export function EletrodosConexoes() {
             </div>
           ))}
         </div>
-        <div id="eletrodo-250" className="mt-6 scroll-mt-24 border-t border-deep/15 pt-5">
+        <div id="eletrodo-250" data-hide-whatsapp-fab className="mt-6 scroll-mt-24 border-t border-deep/15 pt-5">
           <VoltarLeitura destination="/#eletrodo-250" />
-          <h3 className="font-display text-2xl font-bold text-deep">
+          <h3 className="font-display text-xl font-bold text-deep">
             Aproximadamente 250 sessões — R$ 339,00 cada
           </h3>
           <p className="mt-1 font-semibold text-deep">
             Exclusivo para o DETOX BIOEQUILÍBRIO
           </p>
-          <div className="mt-3 grid items-center gap-3 sm:grid-cols-2 sm:gap-x-6">
-            <figure className="mx-auto w-[84%] max-w-sm sm:row-span-2 sm:w-full">
+          <div className="mt-3 grid items-center gap-5 md:grid-cols-2 md:gap-3">
+            <div className="grid grid-cols-2 gap-2 sm:gap-3">
+              <OpcaoEletrodo sessoes={250} preco="339,00" conector="P10 macho" />
+              <OpcaoEletrodo sessoes={250} preco="339,00" conector="XLR macho — 3 pinos" />
+            </div>
+            <figure className="mx-auto w-full max-w-sm">
               <a
                 href={images.exclusive}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Ampliar imagem do eletrodo de 250 sessões (abre em nova aba)"
+                aria-label="Ampliar imagem do eletrodo de 250 sessões com P10 macho (abre em nova aba)"
                 className="block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-deep"
               >
                 <img
@@ -172,22 +175,11 @@ export function EletrodosConexoes() {
                   alt="Eletrodo de 250 sessões, exclusivo para DETOX BIOEQUILÍBRIO. Conector Nº 2, P10 macho. Cabo do eletrodo de aproximadamente 50 cm."
                 />
               </a>
-              <figcaption className="mt-2 text-xs text-muted-foreground">
-                Toque na imagem para ampliar.
+              <figcaption className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                <strong className="text-deep">Modelo P10 macho.</strong> O cabo de aproximadamente
+                50 cm conecta-se ao cabo de 1,20 m do aparelho. Toque na imagem para ampliar.
               </figcaption>
             </figure>
-            <p className="text-sm leading-relaxed sm:text-base">
-              Exclusivo para o DETOX BIOEQUILÍBRIO: o cabo de aproximadamente 50
-              cm conecta-se, por P10, ao cabo de aproximadamente 1,20 m que sai do
-              aparelho.
-            </p>
-            <div className="w-full max-w-sm">
-              <OpcaoEletrodo
-                sessoes={250}
-                preco="339,00"
-                conector="Conector Nº 2 — P10 macho"
-              />
-            </div>
           </div>
         </div>
         {/* Vídeos demonstrativos futuros entram aqui após aprovação, sem placeholders visíveis. */}

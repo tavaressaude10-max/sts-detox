@@ -1,3 +1,4 @@
+import { BookOpen } from "lucide-react";
 import { EletrodosConexoes } from "@/components/EletrodosConexoes";
 import { rememberEquipmentReading } from "@/components/VoltarLeitura";
 import { ConceitoBioequilibrio, TrajetoriaTavares } from "@/components/ConceitoBioequilibrio";
@@ -202,6 +203,30 @@ function Index() {
               className="block aspect-video h-auto w-full rounded-3xl bg-deep object-contain shadow-xl ring-1 ring-deep/15"
             />
           </div>
+        </div>
+      </section>
+
+      <section
+        id="guia-do-cliente"
+        aria-labelledby="titulo-guia-sts"
+        className="scroll-mt-24 border-b border-deep/10 bg-[#faf9f3]"
+      >
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-6 py-9 text-center lg:flex-row lg:justify-between lg:gap-10 lg:px-10 lg:py-11 lg:text-left">
+          <div className="max-w-[64ch]">
+            <h2 id="titulo-guia-sts" className="text-balance font-display text-2xl font-bold leading-tight tracking-tight text-deep sm:text-3xl">
+              GUIA COMPLETO DO CLIENTE STS
+            </h2>
+            <p className="mt-3 text-pretty text-base leading-7 text-muted-foreground sm:text-lg">
+              Conheça nossos equipamentos BioEquilíbrio, consulte os manuais de instruções, assista aos vídeos e explore nossos materiais de estudo.
+            </p>
+          </div>
+          <a
+            href="/guia-do-cliente/"
+            className="inline-flex max-w-full shrink-0 items-center justify-center gap-3 rounded-full border-2 border-[#c4a051] bg-[#073d31] px-6 py-4 text-center font-display text-sm font-bold leading-5 tracking-wide text-white shadow-md transition-colors hover:bg-[#105543] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-deep sm:px-8"
+          >
+            <BookOpen aria-hidden="true" className="size-6 shrink-0 text-[#f1d48a]" strokeWidth={1.8} />
+            <span className="text-balance">ACESSAR O GUIA COMPLETO DO CLIENTE STS</span>
+          </a>
         </div>
       </section>
 
