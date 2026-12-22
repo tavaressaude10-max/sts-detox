@@ -14,3 +14,9 @@ coverage/
 .DS_Store
 Thumbs.db
 /.codex/
+
+/guia-privado/
+/guia-servidor/estado/
+/guia-servidor/guia/
+*.hash
+*.tar

@@ -21,14 +21,25 @@ const manuals = new Map([
  ['guia-do-cliente/assets/manual-modelo-simples.pdf', '34380173e322c99347103bd0cf2875e0248197146a0ef29dfb475d7cb1e8f029'],
 ]);
 assert.equal((read('src/routes/index.tsx').match(/href="\/guia-do-cliente\/"/g) || []).length, 1);
-const guide=read('build/guia-do-cliente/index.html');
-assert.equal((guide.match(/href="https:\/\/heyzine\.com\/flip-book\//g) || []).length, 4);
-for (const [path,hash] of manuals) {
- assert.equal(createHash('sha256').update(readFileSync(join('build',path))).digest('hex'),hash);
+assert.deepEqual(readdirSync('build/guia-do-cliente').sort(),['.htaccess','index.php']);
+assert.match(read('build/guia-do-cliente/index.php'),/sts-guia\/ativo\/router\.php/);
+const library=read('guia-servidor/livros.html');
+assert.deepEqual(Array.from(library.matchAll(/<a href="https:\/\/heyzine\.com\/flip-book\/([a-z0-9]+)\.html" target="_blank" rel="noopener noreferrer">Abrir livro<\/a>/g),m=>m[1]),
+ ['be9a097f52','207ce19e9a','111cea6497','68f7961105']);
+assert.doesNotMatch(library,/<iframe/i);
+if(existsSync('guia-privado/guia-do-cliente')){
+ assert.ok(read('guia-privado/guia-do-cliente/index.html').includes(library));
+ for(const [path,hash] of manuals){
+  assert.equal(createHash('sha256').update(readFileSync(join('guia-privado',path))).digest('hex'),hash);
+ }
 }
 for(const f of files){
  const p=relative('build',f).replaceAll('\\','/');
- if(manuals.has(p))continue;
+ if(p.startsWith('guia-do-cliente/')){
+  assert.ok(['guia-do-cliente/.htaccess','guia-do-cliente/index.php'].includes(p),p);
+  assert.equal(read(f),read(join('public',p)));
+  continue;
+ }
  assert.doesNotMatch(p,/(^|\/)(?:\.env|\.git|node_modules|server|docs|scripts|\.private|.*\.sqlite)|\.(?:map|ts|tsx|zip|pdf)$/i,p);
  assert.ok(/\.(?:html|js|css|png|jpe?g|webp|avif|svg|ico|mp4|txt)$/.test(p)||p==='.htaccess',p);
  if(/\.(?:js|html)$/.test(f))assert.doesNotMatch(read(f),/\/api\/loja|\/api\/assistente-local|MERCADO_PAGO_ACCESS_TOKEN|MYSQL_PASSWORD|BEGIN (?:RSA )?PRIVATE KEY/);

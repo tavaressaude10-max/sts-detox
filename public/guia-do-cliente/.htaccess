@@ -1,0 +1,9 @@
+Options -Indexes
+DirectoryIndex index.php
+<IfModule LiteSpeed>
+CacheDisable public /guia-do-cliente/
+CacheDisable private /guia-do-cliente/
+</IfModule>
+RewriteEngine On
+RewriteRule ^index\.php$ - [L]
+RewriteRule ^ index.php [L]
