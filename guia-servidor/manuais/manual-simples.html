@@ -1,0 +1,43 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Manual | DETOX IÔNICO BIOEQUILÍBRIO 2 EM 1 — Modelo de 1 atendimento</title><meta name="description" content="Seu guia STS em um só lugar: manuais dos modelos de 1 atendimento e de 2 atendimentos, vídeos, eletrodos e quatro livros com acesso individual."><meta property="og:title" content="DETOX IÔNICO BIOEQUILÍBRIO 2 EM 1 — Modelo de 1 atendimento"><meta property="og:description" content="Manuais e Material de Estudo. Escolha seu modelo e consulte no seu ritmo."><meta property="og:image" content="https://sts-manual-bioequilibrio.tautfolio64.chatgpt.site/guia-assets/aparelho.jpg"><meta property="og:type" content="website"><link rel="stylesheet" href="style.css"></head><body><header><a class="brand" href="index.html"><span class="crest">STS</span><span>DETOX IÔNICO<small>BIOEQUILÍBRIO</small></span></a><nav class="top-nav" aria-label="Menu do guia"><a href="index.html#modelos">Seu aparelho</a><a href="index.html#videos">Vídeos</a><a href="index.html#livros">Livros</a></nav></header><main><section class="hub-section"><p class="eyebrow">MANUAL DO USUÁRIO</p><h1 class="manual-name"><span class="equipment-name">DETOX IÔNICO BIOEQUILÍBRIO 2 EM 1 — </span>Modelo de 1 atendimento</h1><p>Escolha um assunto para consultar as orientações do aparelho de 1 atendimento.</p><nav class="manual-links" aria-label="Navegação do manual"><a href="index.html#modelos" id="retornar">Retornar à página anterior</a><a href="index.html">Página inicial</a><a href="https://www.stsdetox.com.br" target="_blank" rel="noopener">Site oficial STS</a></nav><div class="file-actions"><a href="assets/manual-modelo-simples.pdf" target="_blank" rel="noopener">Abrir manual em PDF</a><a href="assets/manual-modelo-simples.pdf" download="Manual_STS_Modelo_de_1_atendimento.pdf">Baixar manual em PDF</a><a href="#temas">Consulta por assuntos</a></div></section><section class="topics" id="temas"><div class="section-head"><div><p class="eyebrow">MANUAL DO MODELO DE 1 ATENDIMENTO</p><h2>Consulte no seu ritmo.</h2></div><p>Toque em um tema para abrir.<br><a href="index.html#conteudos">Acessar material de estudo</a></p></div><div id="cards" class="cards"></div><section id="reader" class="reader" hidden aria-labelledby="reader-title" tabindex="-1"><div class="reader-top"><span id="reader-category"></span><button id="close">Fechar assunto</button></div><h2 id="reader-title"></h2><div id="reader-body"></div><nav class="reader-nav"><button id="previous">Assunto anterior</button><a href="#temas">Ver todos os temas</a><button id="next">Próximo assunto</button></nav></section></section></main><dialog id="image-dialog"><button id="close-image">Fechar imagem</button><img id="large-image" alt="Página do manual do DETOX IÔNICO BIOEQUILÍBRIO 2 EM 1 — Modelo de 1 atendimento"></dialog><script src="app.js"></script><style>
+#conexao-eletrodo {margin-block:38px;scroll-margin-top:20px;border-top:1px solid #d5dfd6}
+#conexao-eletrodo h3 {font:500 clamp(27px,3.3vw,38px)/1.18 Georgia,serif;letter-spacing:-.025em;margin:26px 0 22px}
+.xlr-fotos {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.xlr-fotos figure {margin:0;min-width:0}
+.xlr-fotos figcaption {font-size:17px;line-height:1.55}
+.xlr-fotos strong {display:block;font-size:19px;color:var(--green);line-height:1.35;margin-bottom:10px}
+.xlr-fotos .ref {border:1px solid #d5dfd6!important;border-radius:8px;overflow:hidden;margin-bottom:14px;cursor:zoom-in}
+.xlr-fotos .ref img {height:clamp(370px,42vw,540px);max-height:none;object-fit:contain}
+.xlr-fotos .ref span {background:var(--paper);color:var(--green);font-size:15px;text-decoration:underline;text-underline-offset:3px}
+#conexao-eletrodo .note {font-size:17px;line-height:1.55}
+#conexao-eletrodo h4 {font-size:20px;margin:0}
+#conexao-eletrodo ul {margin:12px 0 0}
+#conexao-eletrodo li:last-child {margin-bottom:0}
+@media(max-width:700px){
+ .xlr-fotos {grid-template-columns:minmax(0,1fr);gap:30px}
+ .xlr-fotos .ref img {height:auto;max-height:560px}
+ #conexao-eletrodo .note {padding:16px}
+}
+</style>
+<template id="xlr-modelo-1"><!-- privado:xlr-modelo-1 --></template>
+<script>
+{
+  const preparo = topics.find(t => t.id === 'preparacao');
+  const modelo = document.createElement('template');
+  modelo.innerHTML = preparo.body;
+  const inicio = modelo.content.querySelector('[data-image="assets/manual-13.jpg"]');
+  inicio.before(document.getElementById('xlr-modelo-1').content.cloneNode(true));
+  preparo.body = modelo.innerHTML;
+  if (location.hash === '#preparacao' || location.hash === '#conexao-eletrodo') {
+    const irParaConexao = location.hash === '#conexao-eletrodo';
+    showTopic('preparacao', false);
+    if (irParaConexao) document.getElementById('conexao-eletrodo').scrollIntoView({behavior:'instant'});
+  }
+  const ampliada = document.getElementById('large-image');
+  const padrao = ampliada.alt;
+  document.getElementById('reader-body').addEventListener('click', e => {
+    const foto = e.target.closest('[data-image]');
+    if (foto) ampliada.alt = foto.querySelector('img')?.alt || padrao;
+  }, true);
+}
+</script>
+</body></html>
